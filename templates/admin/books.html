@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Books</h2>
+<p><a href="/admin/books/add">Add Book</a></p>
+{% if show_add %}
+  <h3>Add Book</h3>
+  <form method="post" action="/admin/books/add">
+    <label>Title</label>
+    <input name="title" required>
+    <label>Author</label>
+    <input name="author" required>
+    <button type="submit">Add</button>
+  </form>
+{% endif %}
+
+{% if edit_book %}
+  <h3>Edit Book</h3>
+  <form method="post" action="/admin/books/edit/{{ edit_book.id }}">
+    <label>Title</label>
+    <input name="title" value="{{ edit_book.title }}" required>
+    <label>Author</label>
+    <input name="author" value="{{ edit_book.author }}" required>
+    <button type="submit">Save</button>
+  </form>
+{% endif %}
+
+{% if books %}
+  <ul>
+  {% for book in books %}
+    <li>{{ book.title }} — {{ book.author }} {% if book.available==1 %}(Available){% else %}(Issued){% endif %}
+      <a href="/admin/books/edit/{{ book.id }}">Edit</a>
+      <form method="post" action="/admin/books/delete/{{ book.id }}" style="display:inline"><button>Delete</button></form>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No books.</p>
+{% endif %}
+{% endblock %}

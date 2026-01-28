@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Available Books</h2>
+{% if books %}
+  <ul>
+  {% for book in books %}
+    <li>{{ book.title }} — {{ book.author }}
+      <form method="post" action="/member/borrow/{{ book.id }}" style="display:inline"><button>Borrow</button></form>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No available books.</p>
+{% endif %}
+{% endblock %}

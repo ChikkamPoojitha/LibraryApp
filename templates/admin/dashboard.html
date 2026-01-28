@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<h3>Books</h3>
+{% if books %}
+  <ul>
+  {% for book in books %}
+    <li>{{ book.title }} — {{ book.author }} {% if book.available==1 %}(Available){% else %}(Issued){% endif %}</li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No books found.</p>
+{% endif %}
+
+<h3>Users</h3>
+{% if users %}
+  {% for user in users %}
+    Name: {{ user.username }}
+  {% endfor %}
+{% else %}
+  <p>No users found.</p>
+{% endif %}
+
+<p><a href="/admin/books">Manage Books</a></p>
+<p><a href="/admin/history">Borrow History</a></p>
+
+{% if rows %}
+  <h3>Borrow History</h3>
+  <ul>
+  {% for r in rows %}
+    <li>{{ r.title }} — borrowed by {{ r.username }} at {{ r.borrowed_at }}</li>
+  {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}
